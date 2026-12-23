@@ -15,7 +15,9 @@ import { GET_BLOCK_WITH_TRANSACTIONS } from 'src/slices/block/stubs/rpc';
 import { addBlockBlobGasPrice, formatBlockDetailsData } from 'src/slices/block/utils/format-rpc-data';
 import type { RpcBlockWithTxs } from 'src/slices/block/utils/rpc-block-query';
 import { fetchRpcBlock, getRpcBlockQueryKey } from 'src/slices/block/utils/rpc-block-query';
+import { useChainConfig } from 'src/slices/chain/useChainConfig';
 
+import { readAggregateBlock } from 'src/features/chain-variants/eth2030/utils/public-01';
 import { getPublicClient, isPublicClientAvailable } from 'src/features/connect-wallet/utils/public-client';
 
 import { SECOND } from 'src/toolkit/utils/consts';
@@ -30,6 +32,7 @@ interface Params {
 }
 
 export default function useBlockQuery({ heightOrHash }: Params): BlockQuery {
+  const chainConfig = useChainConfig();
   const [ isRefetchEnabled, setRefetchEnabled ] = React.useState(false);
 
   const apiQuery = useApiQuery<'core:block', { status: number }>('core:block', {
@@ -45,8 +48,16 @@ export default function useBlockQuery({ heightOrHash }: Params): BlockQuery {
 
         return retry(failureCount, error);
       },
-      refetchInterval: (): number | false => {
-        return isRefetchEnabled ? 15 * SECOND : false;
+      refetchInterval: ({ state }): number | false => {
+        if (isRefetchEnabled) {
+          return 15 * SECOND;
+        }
+        // A block can be indexed before its proof worker finishes. Bound polling on old tabs.
+        if (state.status === 'success' && state.data?.type === 'block' && state.dataUpdateCount < 12 &&
+            readAggregateBlock(state.data, chainConfig.chain.id)?.proof.status === 'pending') {
+          return 5 * SECOND;
+        }
+        return false;
       },
     },
   });

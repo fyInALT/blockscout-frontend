@@ -7,12 +7,15 @@ import type { schemas } from '@blockscout/api-types';
 import type { BadgeProps } from 'src/toolkit/chakra/badge';
 import { Badge } from 'src/toolkit/chakra/badge';
 
+type TxTypes = Array<schemas['Transaction']['transaction_types'][number] | 'frame_transaction'>;
+
 export interface Props extends BadgeProps {
-  types: schemas['Transaction']['transaction_types'];
+  types: TxTypes;
   isLoading?: boolean;
 }
 
-const TYPES_ORDER: schemas['Transaction']['transaction_types'] = [
+const TYPES_ORDER: TxTypes = [
+  'frame_transaction',
   'op_stack_l1_attributes_transaction',
   'op_stack_post_exec_transaction',
   'blob_transaction',
@@ -36,6 +39,10 @@ const TxType = ({ types, isLoading, ...rest }: Props) => {
   let colorPalette: BadgeProps['colorPalette'];
 
   switch (typeToShow) {
+    case 'frame_transaction':
+      label = 'Frame transaction';
+      colorPalette = 'blue';
+      break;
     case 'contract_call':
       label = 'Contract call';
       colorPalette = 'blue';

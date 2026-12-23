@@ -13,8 +13,13 @@ describe('beaconChainSchema', () => {
       ...ENABLED,
       NEXT_PUBLIC_BEACON_CHAIN_WITHDRAWALS_ONLY: 'false',
       NEXT_PUBLIC_BEACON_CHAIN_CURRENCY_SYMBOL: 'aETH',
+      NEXT_PUBLIC_ETH2030_DORA_URL: 'https://dora.example',
       NEXT_PUBLIC_BEACON_CHAIN_VALIDATOR_URL_TEMPLATE: 'https://beacon.example.com/validator/{pk}',
     })).toEqual([]);
+  });
+
+  it('rejects a malformed Dora URL', () => {
+    expect(getValidationErrors(beaconChainSchema, { ...ENABLED, NEXT_PUBLIC_ETH2030_DORA_URL: 'example.org' })).toHaveLength(1);
   });
 
   it('rejects a malformed flag', () => {
@@ -30,6 +35,7 @@ describe('beaconChainSchema', () => {
   });
 
   it.each([
+    [ 'NEXT_PUBLIC_ETH2030_DORA_URL', 'https://dora.example', 'requires the beacon chain feature' ],
     [ 'NEXT_PUBLIC_BEACON_CHAIN_WITHDRAWALS_ONLY', 'true', 'can only be used if NEXT_PUBLIC_HAS_BEACON_CHAIN is set to "true"' ],
     [ 'NEXT_PUBLIC_BEACON_CHAIN_CURRENCY_SYMBOL', 'aETH', 'cannot not be used if NEXT_PUBLIC_HAS_BEACON_CHAIN is not set to "true"' ],
     [

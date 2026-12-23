@@ -7,6 +7,7 @@ import type { schemas } from '@blockscout/api-types';
 import type { NovesDescribeTxsResponse } from 'src/features/tx-interpretation/noves/types/api';
 import type { ClusterChainConfig } from 'src/shared/external-chains/types';
 
+import AddressEntity from 'src/slices/address/components/entity/AddressEntity';
 import AddressFromTo from 'src/slices/address/components/from-to/AddressFromTo';
 import BlockPendingUpdateHint from 'src/slices/block/components/BlockPendingUpdateHint';
 import BlockEntity from 'src/slices/block/components/entity/BlockEntity';
@@ -56,6 +57,7 @@ const TxsTableItem = ({
 }: Props) => {
   const chainConfig = useChainConfig();
   const dataTo = tx.to ? tx.to : tx.created_contract;
+  const isFrame = chainConfig.chain.id === '8288002' && tx.type === 6 && 'eth2030' in tx;
 
   const protocolTag = tx.to?.hash !== currentAddress && getVisibleProtocolTags(tx.to?.metadata?.tags)[0];
 
@@ -129,14 +131,18 @@ const TxsTableItem = ({
         </TableCell>
       ) }
       <TableCell>
-        <AddressFromTo
-          from={ tx.from }
-          to={ dataTo }
-          current={ currentAddress }
-          isLoading={ isLoading }
-          mt="2px"
-          mode="compact"
-        />
+        { isFrame ? (
+          <AddressEntity address={ tx.from } isLoading={ isLoading } truncation="constant"/>
+        ) : (
+          <AddressFromTo
+            from={ tx.from }
+            to={ dataTo }
+            current={ currentAddress }
+            isLoading={ isLoading }
+            mt="2px"
+            mode="compact"
+          />
+        ) }
       </TableCell>
       { !chainConfig.slices.tx.hiddenFields?.value && (
         <TableCell isNumeric>
