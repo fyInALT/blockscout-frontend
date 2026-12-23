@@ -5,7 +5,7 @@ import type { Feature } from 'src/config/utils/features';
 
 const title = 'Beacon chain';
 
-const config: Feature<{ currency: { symbol: string }; validatorUrlTemplate: string | undefined; withdrawalsOnly: boolean }> = (() => {
+const config: Feature<{ currency: { symbol: string }; validatorUrlTemplate: string | undefined; withdrawalsOnly: boolean; eth2030DoraUrl?: string }> = (() => {
   if (getEnvValue('NEXT_PUBLIC_HAS_BEACON_CHAIN') === 'true') {
     const validatorUrlTemplate = getEnvValue('NEXT_PUBLIC_BEACON_CHAIN_VALIDATOR_URL_TEMPLATE');
     const withdrawalsOnly = getEnvValue('NEXT_PUBLIC_BEACON_CHAIN_WITHDRAWALS_ONLY') === 'true';
@@ -19,6 +19,7 @@ const config: Feature<{ currency: { symbol: string }; validatorUrlTemplate: stri
           '', // maybe we need some other default value here
       },
       validatorUrlTemplate,
+      eth2030DoraUrl: getEnvValue('NEXT_PUBLIC_ETH2030_DORA_URL'),
       withdrawalsOnly,
     });
   }

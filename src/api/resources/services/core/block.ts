@@ -16,6 +16,10 @@ export const CORE_API_BLOCK_RESOURCES = {
     path: '/api/v2/blocks/:height_or_hash',
     pathParams: [ 'height_or_hash' as const ],
   },
+  eth2030_proof: {
+    path: '/api/v2/blocks/:hash/eth2030/proof',
+    pathParams: [ 'hash' as const ],
+  },
   block_countdown: {
     path: '/api/v2/blocks/:height/countdown',
     pathParams: [ 'height' as const ],

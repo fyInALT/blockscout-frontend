@@ -8,7 +8,7 @@ import type { schemas } from '@blockscout/api-types';
 import * as DetailedInfo from 'src/shared/detailed-info/DetailedInfo';
 import TextSeparator from 'src/shared/texts/TextSeparator';
 
-type Props = Pick<schemas['TransactionResponse'], 'nonce' | 'type' | 'position'> & { queueIndex?: number };
+type Props = Pick<schemas['TransactionResponse'], 'type' | 'position'> & { queueIndex?: number; nonce: number | string };
 
 const TxDetailsOther = ({ nonce, type, position, queueIndex }: Props) => {
   return (

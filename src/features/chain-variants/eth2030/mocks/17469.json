@@ -1,0 +1,177 @@
+{
+  "tx": {
+    "hash": "0x079f57563cc4a7fc3ef10c9ce31c3c0dae1a110be25ef2792bdc8decf423f94f",
+    "method": null,
+    "value": "0",
+    "max_fee_per_gas": null,
+    "historic_exchange_rate": null,
+    "created_contract": null,
+    "decoded_input": null,
+    "gas_price": "2",
+    "gas_used": "49296",
+    "position": 0,
+    "transaction_types": [
+      "frame_transaction"
+    ],
+    "status": "ok",
+    "raw_input": "0x",
+    "block_number": 17469,
+    "has_error_in_internal_transactions": null,
+    "exchange_rate": null,
+    "result": "success",
+    "type": 6,
+    "confirmations": 1,
+    "nonce": 8518,
+    "fhe_operations_count": 0,
+    "timestamp": "2026-12-23T08:50:07.000000Z",
+    "revert_reason": null,
+    "base_fee_per_gas": "1",
+    "eth2030": {
+      "blockHash": "0x204117b1a77f41cb68e88e7c689fc0d6de900440b639be8301cf21d0191f3abd",
+      "blockNumber": "0x443d",
+      "chainId": "0x7e7702",
+      "claims": [
+        {
+          "dependency": "0x00000000000000000000000000000000000081a32420baf9408618e33c46bc1f8d7df34ecdcb8d267a201b389841d362e9f7caa62e6837e50877f97b3c7fbb9ab4ea8a24f94f4e3ee49d9b58da27197689785b50a40e363803ab",
+          "entryIndex": 0,
+          "frameIndex": 0
+        }
+      ],
+      "effectiveGasPrice": "0x2",
+      "fees": {
+        "maxFee": "0x3b9aca00",
+        "maxPriorityFeePerGas": "0x1"
+      },
+      "frameResults": [
+        {
+          "gasUsed": "0xbb8",
+          "stateGasUsed": "0x0",
+          "status": "0x1"
+        },
+        {
+          "gasUsed": "0xb2",
+          "stateGasUsed": "0x0",
+          "status": "0x1"
+        }
+      ],
+      "frames": [
+        {
+          "data": "0x00000000000000000000000000000000000081a32420baf9408618e33c46bc1f8d7df34ecdcb8d267a201b389841d362e9f7caa62e6837e508770000000000000000000000000000000000000000000000000000000000000000",
+          "flags": "0x0",
+          "limits": {
+            "execution": "0xbb8",
+            "state": "0x0"
+          },
+          "mode": "0x5",
+          "target": null,
+          "value": "0x0"
+        },
+        {
+          "data": "0x",
+          "flags": "0x3",
+          "limits": {
+            "execution": "0xc350",
+            "state": "0x0"
+          },
+          "mode": "0x1",
+          "target": null,
+          "value": "0x0"
+        }
+      ],
+      "inlineProofs": 0,
+      "nonceKeys": [],
+      "nonceSeq": "0x2146",
+      "payer": "0x5c9084481817615ebaeb4b474a0a1e6bfdc0a2d4",
+      "sender": "0x5c9084481817615ebaeb4b474a0a1e6bfdc0a2d4",
+      "signingHash": "0xf97b3c7fbb9ab4ea8a24f94f4e3ee49d9b58da27197689785b50a40e363803ab",
+      "transactionHash": "0x079f57563cc4a7fc3ef10c9ce31c3c0dae1a110be25ef2792bdc8decf423f94f",
+      "transactionIndex": "0x0"
+    },
+    "transaction_tag": null,
+    "is_pending_update": false,
+    "token_transfers": [],
+    "confirmation_duration": [],
+    "fee": {
+      "type": "actual",
+      "value": "98592"
+    },
+    "authorization_list": [],
+    "gas_limit": "96790",
+    "from": {
+      "ens_domain_name": null,
+      "hash": "0x5C9084481817615eBaEb4b474a0A1E6BfdC0A2D4",
+      "implementations": [],
+      "is_contract": false,
+      "is_scam": false,
+      "is_verified": false,
+      "metadata": null,
+      "name": null,
+      "private_tags": [],
+      "proxy_type": null,
+      "public_tags": [],
+      "reputation": "ok",
+      "watchlist_names": []
+    },
+    "max_priority_fee_per_gas": null,
+    "transaction_burnt_fee": null,
+    "priority_fee": null,
+    "token_transfers_overflow": false,
+    "to": null
+  },
+  "block": {
+    "base_fee_per_gas": "1",
+    "burnt_fees": "788736",
+    "burnt_fees_percentage": 50.0,
+    "difficulty": "0",
+    "eth2030": {
+      "blockAccessListHash": "0x832a204211db0879dc2b9843401be4cd5d9558968488130227043b389b273403",
+      "blockDepsHash": "0x8cf8b1d39e373bf2945fc4675a6ee13116bf21749eb9e9074931e92913c7a5b8",
+      "declarations": 16,
+      "dependencyProofHash": "0xf1bb239124bcc51835bf9a8f1a483d0dcf105333219ce0e3c17f6496c6e41fb1",
+      "inlineProofs": 0,
+      "profile": "eth2030-8288-p0-v6",
+      "proof": {
+        "proofBytes": 167664,
+        "signatureByteDelta": -77328,
+        "status": "metadata_matched"
+      },
+      "slotNumber": "0x4467",
+      "uniqueClaims": 16
+    },
+    "gas_limit": "60000000",
+    "gas_target_percentage": -97.37088,
+    "gas_used": "788736",
+    "gas_used_percentage": 1.31456,
+    "hash": "0x204117b1a77f41cb68e88e7c689fc0d6de900440b639be8301cf21d0191f3abd",
+    "height": 17469,
+    "internal_transactions_count": 0,
+    "is_pending_update": false,
+    "miner": {
+      "ens_domain_name": null,
+      "hash": "0x376166Fe4bEE46E0850bE348A4f6c82C2A16ba98",
+      "implementations": [],
+      "is_contract": false,
+      "is_scam": false,
+      "is_verified": false,
+      "metadata": null,
+      "name": null,
+      "private_tags": [],
+      "proxy_type": null,
+      "public_tags": [],
+      "reputation": "ok",
+      "watchlist_names": []
+    },
+    "nonce": "0x0000000000000000",
+    "parent_hash": "0xa58b1160415fe2dbe6588be813641626a5a2a5b236210cea6c76ff4e9a49ddcb",
+    "priority_fee": "788736",
+    "rewards": [],
+    "size": 3249,
+    "timestamp": "2026-12-23T08:50:07.000000Z",
+    "total_difficulty": null,
+    "transaction_fees": "1577472",
+    "transactions_count": 16,
+    "type": "block",
+    "uncles_hashes": [],
+    "withdrawals_count": 0
+  }
+}

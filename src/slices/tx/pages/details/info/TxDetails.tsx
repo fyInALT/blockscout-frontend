@@ -12,6 +12,8 @@ import TxSocketAlert from 'src/slices/tx/components/TxSocketAlert';
 import AdBannerDetailedInfoItem from 'src/features/ads/banner/components/AdBannerDetailedInfoItem';
 import TxDetailsEden from 'src/features/chain-variants/eden/pages/tx/TxDetailsEden';
 import { getBatchRecipients } from 'src/features/chain-variants/eden/utils/batch-recipients';
+import FrameDetails from 'src/features/chain-variants/eth2030/components/FrameDetails';
+import { readFrameTransaction } from 'src/features/chain-variants/eth2030/utils/public-01';
 import TxDetailsSuave from 'src/features/chain-variants/suave/pages/tx/TxDetailsSuave';
 import TxDetailsTacOperation from 'src/features/chain-variants/tac/pages/tx/TxDetailsTacOperation';
 import TxDetailsCrossChainMessages from 'src/features/cross-chain-txs/pages/tx/TxDetailsCrossChainMessages';
@@ -81,6 +83,9 @@ const TxDetails = ({ data, isLoading, socketStatus, noTxActions }: Props) => {
     return null;
   }
 
+  const frameTx = isLoading ? undefined : readFrameTransaction(data, chainConfig.chain.id);
+  const hasFrames = chainConfig.chain.id === '8288002' && data.type === 6 && 'eth2030' in data;
+
   return (
     <DetailedInfo.Container templateColumns={{ base: 'minmax(0, 1fr)', lg: 'minmax(215px, auto) minmax(0, 1fr)' }}>
 
@@ -130,12 +135,16 @@ const TxDetails = ({ data, isLoading, socketStatus, noTxActions }: Props) => {
 
       <TxDetailsFrom from={ data.from } isLoading={ isLoading }/>
 
-      <TxDetailsTo
-        data={ data }
-        isLoading={ isLoading }
-        recipients={ recipients }
-        onViewDetailClick={ expandDetailsSection }
-      />
+      { hasFrames ? (
+        <FrameDetails tx={ frameTx }/>
+      ) : (
+        <TxDetailsTo
+          data={ data }
+          isLoading={ isLoading }
+          recipients={ recipients }
+          onViewDetailClick={ expandDetailsSection }
+        />
+      ) }
 
       { data.token_transfers && (
         <TxDetailsTokenTransfers
@@ -197,7 +206,12 @@ const TxDetails = ({ data, isLoading, socketStatus, noTxActions }: Props) => {
 
         <TxDetailsBlobFees data={ data } isLoading={ isLoading }/>
 
-        <TxDetailsOther nonce={ data.nonce } type={ data.type } position={ data.position } queueIndex={ data.scroll?.queue_index }/>
+        <TxDetailsOther
+          nonce={ frameTx ? BigInt(frameTx.nonceSeq).toString() : data.nonce }
+          type={ data.type }
+          position={ data.position }
+          queueIndex={ data.scroll?.queue_index }
+        />
 
         <TxDetailsEden data={ data } isLoading={ isLoading }/>
 

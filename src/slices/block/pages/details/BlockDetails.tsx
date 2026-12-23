@@ -14,6 +14,8 @@ import getChainValidatorTitle from 'src/slices/chain/verification-type/utils/get
 import GasUsed from 'src/slices/gas/components/GasUsed';
 
 import BlockDetailsBaseFeeCelo from 'src/features/chain-variants/celo/pages/block/BlockDetailsBaseFeeCelo';
+import AggregateDetails from 'src/features/chain-variants/eth2030/components/AggregateDetails';
+import { readAggregateBlock } from 'src/features/chain-variants/eth2030/utils/public-01';
 import BlockDetailsMergedMiningRootstock from 'src/features/chain-variants/rootstock/pages/block/BlockDetailsMergedMiningRootstock';
 import BlockDetailsZilliqaQuorumCertificates from 'src/features/chain-variants/zilliqa/pages/block/BlockDetailsZilliqaQuorumCertificates';
 import BlockDetailsZilliqaView from 'src/features/chain-variants/zilliqa/pages/block/BlockDetailsZilliqaView';
@@ -108,6 +110,8 @@ const BlockDetails = ({ query }: Props) => {
     );
   })();
 
+  const aggregate = !isPlaceholderData && readAggregateBlock(data, chainConfig.chain.id);
+
   const blockTypeLabel = (() => {
     switch (data.type) {
       case 'reorg':
@@ -151,11 +155,11 @@ const BlockDetails = ({ query }: Props) => {
             hint="Size of the block in bytes"
             isLoading={ isPlaceholderData }
           >
-            Size
+            { aggregate ? 'Execution block size' : 'Size' }
           </DetailedInfo.ItemLabel>
           <DetailedInfo.ItemValue>
             <Skeleton loading={ isPlaceholderData }>
-              { data.size.toLocaleString() }
+              { data.size.toLocaleString() }{ aggregate ? ' B' : '' }
             </Skeleton>
           </DetailedInfo.ItemValue>
         </>
@@ -182,6 +186,8 @@ const BlockDetails = ({ query }: Props) => {
           { txsNum }
         </Skeleton>
       </DetailedInfo.ItemValue>
+
+      { aggregate && <AggregateDetails block={ aggregate } hash={ data.hash } canonical={ data.type === 'block' }/> }
 
       { config.features.beaconChain.isEnabled && Boolean(data.withdrawals_count) && (
         <>
